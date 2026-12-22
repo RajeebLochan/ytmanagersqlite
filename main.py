@@ -29,12 +29,18 @@ def add_video(name, time):
 def update_video(index, name, time):
     cursor.execute("UPDATE videos SET name = ?, time = ? WHERE id = ?", (name, time, index))
     conn.commit()
-    print("Video updated successfully!")
+    if cursor.rowcount:
+        print("Video updated successfully!")
+    else:
+        print(f"No video found with ID {index}.")
 
 def delete_video(index):
     cursor.execute("DELETE FROM videos WHERE id = ?", (index,))
     conn.commit()
-    print("Video deleted successfully!")
+    if cursor.rowcount:
+        print("Video deleted successfully!")
+    else:
+        print(f"No video found with ID {index}.")
 
 def main():
     while True:
